@@ -7,6 +7,8 @@ import {
   Modal,
   ScrollView,
 } from "react-native";
+import { Button, Divider } from "react-native-paper";
+
 import { firebase } from "../config";
 
 const BusBookingScreen = ({ route }) => {
@@ -29,6 +31,12 @@ const BusBookingScreen = ({ route }) => {
     setTotalPrice(selectedSeats.length * selectedBus.price);
   }, [selectedSeats, selectedBus.price]);
 
+  const generateOrderID = () => {
+    const min = 1000000;
+    const max = 9999999;
+    return String(Math.floor(Math.random() * (max - min + 1)) + min);
+  };
+
   const handleSeatSelection = (seatNumber) => {
     if (selectedSeats.includes(seatNumber)) {
       setSelectedSeats((prevSelectedSeats) =>
@@ -45,65 +53,77 @@ const BusBookingScreen = ({ route }) => {
   };
 
   const handleConfirmSeats = () => {
-    const totalPrice = selectedSeats.length * selectedBus.price;
-
-    const bookingData = {
-      userId: currentUser?.uid,
-      userEmail: currentUser?.email,
-      busServiceId: selectedBus.id,
-      selectedSeats: selectedSeats,
-      date: selectedDate.toISOString(),
-      totalPrice: totalPrice,
-      route: `${selectedBus.from} To ${selectedBus.to}`,
-      departureTime: selectedBus.departureTime,
-      busService: selectedBus.busService,
-      humanFriendlyDate: selectedDate.toDateString(),
-    };
-
     const db = firebase.firestore();
 
-    db.collection("busservices")
-      .doc(selectedBus.id)
+    // Convert the selected date to the ISO string format to match the stored date format in the database
+    const selectedDateISOString = selectedDate.toISOString();
+
+    // Check if any booking with the same date and selected seats exists in the userBookings collection
+    db.collection("Booking-Bus")
+      .where("date", "==", selectedDateISOString)
+      .where("selectedSeats", "array-contains-any", selectedSeats)
       .get()
-      .then((doc) => {
-        if (doc.exists) {
-          const busServiceData = doc.data();
-          const bookedSeats = busServiceData.bookedSeats || [];
+      .then((querySnapshot) => {
+        if (!querySnapshot.empty) {
+          // If there is at least one existing booking with the same date and any of the selected seats
+          const bookedSeats = [];
+          querySnapshot.forEach((doc) => {
+            const booking = doc.data();
+            booking.selectedSeats.forEach((seat) => {
+              if (selectedSeats.includes(seat) && !bookedSeats.includes(seat)) {
+                bookedSeats.push(seat);
+              }
+            });
+          });
 
-          const alreadyBookedSeats = selectedSeats.filter((seatNumber) =>
-            bookedSeats.includes(seatNumber)
+          alert(
+            `The following seats are already booked for ${selectedDate.toDateString()}: ${bookedSeats.join(
+              ", "
+            )}. Please select different seats.`
           );
-
-          if (alreadyBookedSeats.length > 0) {
-            alert(
-              `Selected seats ${alreadyBookedSeats.join(
-                ", "
-              )} are already booked. Please select different seats.`
-            );
-          } else {
-            db.collection("userBookings")
-              .add(bookingData)
-              .then(() => {
-                // Save booked seats to the bus service document
-                const updatedBookedSeats = [...bookedSeats, ...selectedSeats];
-                db.collection("busservices").doc(selectedBus.id).update({
-                  bookedSeats: updatedBookedSeats,
-                });
-
-                alert(
-                  `Seats booked successfully! Total Price: Rs.${totalPrice}`
-                );
-              })
-              .catch((error) => {
-                console.error("Error booking seats:", error);
-              });
-          }
         } else {
-          console.log("Bus service data not found");
+          // No conflicting booking found, proceed with the new booking
+          const totalPrice = selectedSeats.length * selectedBus.price;
+
+          const orderID = generateOrderID();
+
+          const bookingData = {
+            userId: currentUser?.uid,
+            userEmail: currentUser?.email,
+            busServiceId: selectedBus.id,
+            selectedSeats: selectedSeats,
+            date: selectedDateISOString,
+            totalPrice: totalPrice,
+            route: `${selectedBus.from} To ${selectedBus.to}`,
+            departureTime: selectedBus.departureTime,
+            busService: selectedBus.busService,
+            orderID,
+          };
+
+          db.collection("Booking-Bus")
+            .add(bookingData)
+            .then(() => {
+              // Save booked seats to the bus service document
+              // const updatedBookedSeats = [...selectedSeats];
+              // db.collection("busservices")
+              //   .doc(selectedBus.id)
+              //   .update({
+              //     bookedSeats: firebase.firestore.FieldValue.arrayUnion(
+              //       ...updatedBookedSeats
+              //     ),
+              //   });
+
+              alert(
+                `Seats booked successfully! Total Price: Rs.${totalPrice} due at departure.`
+              );
+            })
+            .catch((error) => {
+              console.error("Error booking seats:", error);
+            });
         }
       })
       .catch((error) => {
-        console.error("Error fetching bus service data:", error);
+        console.error("Error fetching user bookings:", error);
       });
 
     setConfirmModalVisible(false);
@@ -123,9 +143,11 @@ const BusBookingScreen = ({ route }) => {
         <Text>Seats Available: {selectedBus.seatsAvailable}</Text>
         <Text>Date: {selectedDate.toDateString()}</Text>
 
+        <Divider style={styles.divider} />
+
         <Text style={styles.seatSelectionTitle}>Select up to 5 seats:</Text>
         <View style={styles.seatContainer}>
-          {[...Array(10)].map((_, index) => {
+          {[...Array(25)].map((_, index) => {
             const seatNumber = index + 1;
             const isSelected = selectedSeats.includes(seatNumber);
             return (
@@ -147,13 +169,14 @@ const BusBookingScreen = ({ route }) => {
           })}
         </View>
 
-        <TouchableOpacity
+        <Button
+          mode="contained"
           style={styles.bookButton}
           onPress={() => setConfirmModalVisible(true)}
           disabled={selectedSeats.length === 0}
         >
-          <Text style={styles.bookButtonText}>Book Seat</Text>
-        </TouchableOpacity>
+          Book Seat
+        </Button>
       </ScrollView>
 
       <Modal
@@ -166,23 +189,26 @@ const BusBookingScreen = ({ route }) => {
           <Text>Total Price: {totalPrice}</Text>
           <Text>Selected Seats: {selectedSeats.join(", ")}</Text>
           <Text>Date: {selectedDate.toDateString()}</Text>
-          <TouchableOpacity
+          <Button
+            mode="contained"
             style={styles.confirmButton}
             onPress={handleConfirmSeats}
             disabled={selectedSeats.length === 0}
           >
-            <Text style={styles.confirmButtonText}>Confirm</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
+            Confirm
+          </Button>
+          <Button
+            mode="outlined"
             style={styles.cancelButton}
             onPress={() => setConfirmModalVisible(false)}
           >
-            <Text style={styles.cancelButtonText}>Cancel</Text>
-          </TouchableOpacity>
+            Cancel
+          </Button>
         </View>
       </Modal>
     </View>
   );
+  // ...
 };
 
 const styles = StyleSheet.create({
@@ -233,16 +259,15 @@ const styles = StyleSheet.create({
   disabledSeat: {
     opacity: 0.5,
   },
+  divider: {
+    marginVertical: 10,
+  },
   seatText: {
     color: "#008080",
     fontSize: 16,
     fontWeight: "bold",
   },
   bookButton: {
-    backgroundColor: "#008080",
-    paddingHorizontal: 15,
-    paddingVertical: 10,
-    borderRadius: 5,
     marginTop: 20,
   },
   bookButtonText: {
@@ -263,11 +288,8 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   confirmButton: {
-    backgroundColor: "#008080",
-    paddingHorizontal: 15,
-    paddingVertical: 10,
-    borderRadius: 5,
     marginTop: 20,
+    backgroundColor: "#008080",
   },
   confirmButtonText: {
     color: "#fff",
@@ -275,11 +297,8 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
   cancelButton: {
-    backgroundColor: "#d3d3d3",
-    paddingHorizontal: 15,
-    paddingVertical: 10,
-    borderRadius: 5,
     marginTop: 10,
+    borderColor: "#008080",
   },
   cancelButtonText: {
     color: "#000",
