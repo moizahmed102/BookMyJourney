@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, StyleSheet } from "react-native";
+import { View, StyleSheet, Alert } from "react-native";
 import { Text, Title, Subheading, Divider, Button } from "react-native-paper";
 import { firebase } from "../config";
 import { useNavigation } from "@react-navigation/native";
@@ -81,12 +81,31 @@ const GuideBooking = ({ route }) => {
           orderID,
         };
 
-        await firebase.firestore().collection("Booking-Guide").add(bookingData);
-
-        alert(
-          "Booking successful! Pay the Total Price at the time of departure otherwise the booking will be considered cancelled."
+        // Show the alert with two options
+        Alert.alert(
+          "Confirmation",
+          "Pay the Total Price at the time of departure otherwise the booking will be considered cancelled.",
+          [
+            {
+              text: "Cancel",
+              style: "cancel",
+            },
+            {
+              text: "Confirm",
+              onPress: async () => {
+                // User confirms, proceed with booking logic
+                await firebase
+                  .firestore()
+                  .collection("Booking-Guide")
+                  .add(bookingData);
+                alert(
+                  "Booking successful! Pay the Total Price at the time of departure otherwise the booking will be considered cancelled."
+                );
+                navigation.goBack();
+              },
+            },
+          ]
         );
-        navigation.goBack();
       } else {
         alert("Please log in to book a guide.");
       }

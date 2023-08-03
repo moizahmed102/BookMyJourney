@@ -171,6 +171,7 @@ const BusBookingScreen = ({ route }) => {
 
         <Button
           mode="contained"
+          textColor="#F0F0F5"
           style={styles.bookButton}
           onPress={() => setConfirmModalVisible(true)}
           disabled={selectedSeats.length === 0}
@@ -191,6 +192,7 @@ const BusBookingScreen = ({ route }) => {
           <Text>Date: {selectedDate.toDateString()}</Text>
           <Button
             mode="contained"
+            textColor="#F0F0F5"
             style={styles.confirmButton}
             onPress={handleConfirmSeats}
             disabled={selectedSeats.length === 0}

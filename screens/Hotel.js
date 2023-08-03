@@ -426,6 +426,7 @@ const styles = StyleSheet.create({
     //textShadowRadius: 2,
   },
   hotelDetailHeading: {
+    color: "#1F1F29",
     fontWeight: "bold",
     fontSize: 15,
   },
