@@ -13,7 +13,7 @@ import Login from "./screens/Login";
 import Register from "./screens/Register";
 import EditScreen from "./screens/EditScreen";
 import AttractivePlacesScreen from "./screens/places";
-import GuideCredentialsScreen from "./screens/GuideCredentialsScreen";
+import GuideCredentialsScreen from "./screens/createtourguides";
 import BusDataEntryScreen from "./screens/busdataentryscreen";
 import HelpAndSupportScreen from "./screens/Support";
 import AboutUsScreen from "./screens/About";
@@ -63,7 +63,7 @@ const MainNavigator = () => {
           component={AttractivePlacesScreen}
         />
         <Stack.Screen
-          name="GuideCredentialsScreen"
+          name="createtourguides"
           component={GuideCredentialsScreen}
         />
         <Stack.Screen

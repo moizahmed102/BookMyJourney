@@ -130,7 +130,8 @@ const HotelMap = () => {
       <Card.Content>
         <Title style={styles.hotelName}>{item.name}</Title>
         <Text style={[styles.hotelDetailHeading]}>
-          Price Per Night: <Text>Rs.{item.pricePerNight}</Text>
+          Price Per Night:{" "}
+          <Text style={styles.hotelDetailText}>Rs.{item.pricePerNight}</Text>
         </Text>
         <Text style={[styles.hotelDetailHeading]}>
           Address: <Text style={styles.hotelDetailText}>{item.address}</Text>

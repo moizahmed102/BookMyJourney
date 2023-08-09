@@ -14,6 +14,12 @@ const PlacesScreen = () => {
   return <AttractivePlacesScreen />;
 };
 
+const LazyExploreScreen = React.memo(() => <ExploreScreen />);
+const LazyHotelMap = React.memo(() => <HotelMap />);
+const LazyBus = React.memo(() => <Bus />);
+const LazyGuideSearch = React.memo(() => <GuideSearch />);
+const LazyPlacesScreen = React.memo(() => <PlacesScreen />);
+
 const HomeScreen = () => {
   const [activeTab, setActiveTab] = useState(0); // Set default tab to "Explore" (index 0)
   const theme = useTheme();
@@ -22,7 +28,6 @@ const HomeScreen = () => {
   const handleTabChange = (index) => {
     setActiveTab(index);
   };
-
   const getIconName = (tabName) => {
     switch (tabName) {
       case "Explore":
@@ -67,13 +72,12 @@ const HomeScreen = () => {
   };
 
   const renderScene = SceneMap({
-    Explore: ExploreScreen,
-    Hotel: HotelMap,
-    Bus: Bus,
-    Guide: GuideSearch,
-    Places: PlacesScreen,
+    Explore: LazyExploreScreen,
+    Hotel: LazyHotelMap,
+    Bus: LazyBus,
+    Guide: LazyGuideSearch,
+    Places: LazyPlacesScreen,
   });
-
   const renderTabBar = () => (
     <Appbar.Header style={styles.tabBar}>
       <View style={styles.tabIconsContainer}>

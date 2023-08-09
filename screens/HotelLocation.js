@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   TextInput,
@@ -9,7 +9,6 @@ import {
   ScrollView,
 } from "react-native";
 import { firebase } from "../config";
-import DateTimePickerModal from "react-native-modal-datetime-picker";
 import { Picker } from "@react-native-picker/picker";
 import MapView, { Marker } from "react-native-maps";
 
@@ -18,10 +17,6 @@ const HotelLocationScreen = () => {
   const [rating, setRating] = useState("");
   const [city, setCity] = useState("");
   const [numberOfRooms, setNumberOfRooms] = useState("1");
-  const [checkInDate, setCheckInDate] = useState(null);
-  const [checkOutDate, setCheckOutDate] = useState(null);
-  const [isCheckInPickerVisible, setCheckInPickerVisible] = useState(false);
-  const [isCheckOutPickerVisible, setCheckOutPickerVisible] = useState(false);
   const [description, setDescription] = useState("");
   const [address, setAddress] = useState("");
   const [pricePerNight, setPricePerNight] = useState("");
@@ -33,8 +28,6 @@ const HotelLocationScreen = () => {
       rating === "" ||
       city === "" ||
       numberOfRooms === "" ||
-      checkInDate === null ||
-      checkOutDate === "" ||
       description === "" ||
       address === "" ||
       pricePerNight === ""
@@ -62,6 +55,7 @@ const HotelLocationScreen = () => {
       const sequentialId = (count + 1).toString().padStart(2, "0"); // Add leading zero if necessary
       await collectionRef.doc(sequentialId).set({
         // Other hotel details...
+
         location,
         availableRooms: parseInt(numberOfRooms),
         bookedRooms: 0,
@@ -70,8 +64,6 @@ const HotelLocationScreen = () => {
         rating,
         city,
         numberOfRooms,
-        checkInDate,
-        checkOutDate,
         description,
         address,
         pricePerNight: parseInt(pricePerNight),
@@ -82,8 +74,6 @@ const HotelLocationScreen = () => {
       setRating("");
       setCity("");
       setNumberOfRooms("1");
-      setCheckInDate(null);
-      setCheckOutDate(null);
       setDescription("");
       setAddress("");
       setPricePerNight("");
@@ -95,31 +85,6 @@ const HotelLocationScreen = () => {
     }
   };
 
-  const showCheckInPicker = () => {
-    setCheckInPickerVisible(true);
-  };
-
-  const hideCheckInPicker = () => {
-    setCheckInPickerVisible(false);
-  };
-
-  const handleCheckInConfirm = (date) => {
-    setCheckInDate(date);
-    hideCheckInPicker();
-  };
-
-  const showCheckOutPicker = () => {
-    setCheckOutPickerVisible(true);
-  };
-
-  const hideCheckOutPicker = () => {
-    setCheckOutPickerVisible(false);
-  };
-
-  const handleCheckOutConfirm = (date) => {
-    setCheckOutDate(date);
-    hideCheckOutPicker();
-  };
   const handleMapPress = (event) => {
     const { coordinate } = event.nativeEvent;
     setLocation(coordinate);
@@ -130,26 +95,6 @@ const HotelLocationScreen = () => {
       <MapView style={styles.map} onPress={handleMapPress}>
         {location && <Marker coordinate={location} />}
       </MapView>
-      {/* <TouchableOpacity style={styles.input} onPress={showCheckInPicker}>
-        <Text>
-          {checkInDate ? checkInDate.toDateString() : "Select Check-in Date"}
-        </Text>
-      </TouchableOpacity> */}
-      {/* <DateTimePickerModal
-          isVisible={isCheckInPickerVisible}
-          mode="date"
-          onConfirm={handleCheckInConfirm}
-          onCancel={hideCheckInPicker}
-        />
-        <TouchableOpacity style={styles.input} onPress={showCheckOutPicker}>
-          <Text>{checkOutDate ? checkOutDate.toDateString() : 'Select Check-out Date'}</Text>
-        </TouchableOpacity>
-        <DateTimePickerModal
-          isVisible={isCheckOutPickerVisible}
-          mode="date"
-          onConfirm={handleCheckOutConfirm}
-          onCancel={hideCheckOutPicker}
-        /> */}
       <View style={styles.formContainer}>
         <TextInput
           style={styles.input}
@@ -194,18 +139,7 @@ const HotelLocationScreen = () => {
           <Picker.Item label="8" value="8" />
           <Picker.Item label="9" value="9" />
         </Picker>
-        <TouchableOpacity style={styles.input} onPress={showCheckInPicker}>
-          <Text>
-            {checkInDate ? checkInDate.toDateString() : "Select Check-in Date"}
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.input} onPress={showCheckOutPicker}>
-          <Text>
-            {checkOutDate
-              ? checkOutDate.toDateString()
-              : "Select Check-out Date"}
-          </Text>
-        </TouchableOpacity>
+
         <TextInput
           style={styles.input}
           placeholder="Description"
@@ -297,7 +231,7 @@ const styles = StyleSheet.create({
   },
   map: {
     width: "100%",
-    height: 200,
+    height: 400,
     marginBottom: 16,
   },
 });

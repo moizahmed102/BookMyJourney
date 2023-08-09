@@ -94,7 +94,6 @@ const CreateGuideScreen = () => {
           <Picker.Item label="Lahore" value="Lahore" />
           <Picker.Item label="Islamabad" value="Islamabad" />
           <Picker.Item label="Murree" value="Murree" />
-          <Picker.Item label="City to City" value="City to City" />
         </Picker>
       </View>
       <View style={styles.pickerContainer}>

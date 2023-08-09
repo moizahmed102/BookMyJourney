@@ -114,7 +114,9 @@ const BusBookingScreen = ({ route }) => {
               //   });
 
               alert(
-                `Seats booked successfully! Total Price: Rs.${totalPrice} due at departure.`
+                `Selected seat numbers  ${selectedSeats.join(
+                  ", "
+                )} booked successfully!`
               );
             })
             .catch((error) => {
@@ -187,7 +189,7 @@ const BusBookingScreen = ({ route }) => {
       >
         <View style={styles.confirmModalContainer}>
           <Text style={styles.confirmModalTitle}>Confirm Selected Seats</Text>
-          <Text>Total Price: {totalPrice}</Text>
+          <Text>Total Price: Rs.{totalPrice} due at departure.</Text>
           <Text>Selected Seats: {selectedSeats.join(", ")}</Text>
           <Text>Date: {selectedDate.toDateString()}</Text>
           <Button

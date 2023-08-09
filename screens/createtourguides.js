@@ -94,9 +94,6 @@ const GuideCredentialsScreen = () => {
           selectedValue={availability}
           onValueChange={(itemValue) => setAvailability(itemValue)}
         >
-          <Picker.Item label="Lahore" value="Lahore" />
-          <Picker.Item label="Islamabad" value="Islamabad" />
-          <Picker.Item label="Murree" value="Murree" />
           <Picker.Item label="City to City" value="City to City" />
         </Picker>
       </View>
