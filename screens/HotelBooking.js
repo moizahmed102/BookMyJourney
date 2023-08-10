@@ -88,10 +88,6 @@ const HotelBookingScreen = () => {
   const numberOfNights = calculateNumberOfNights();
   const totalPayment = pricePerNight * numberOfNights * roomCount;
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-
   const handleBookingRequest = async () => {
     try {
       const currentUser = firebase.auth().currentUser;
