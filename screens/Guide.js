@@ -153,8 +153,8 @@ const GuideSearch = () => {
           style={styles.imageBackground}
         />
         <Text style={styles.welcomeText}>
-          With BookMyJourney you can hire Guides, To explore Adventures cities
-          of Pakistan.
+          Unlock Unique Adventures with BookMyJourney: Your Gateway to Exploring
+          the Enchanting Cities of Pakistan with Expert Guides!
         </Text>
       </View>
       <View style={styles.containerNew}>
@@ -196,15 +196,15 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   containerNew: {
+    flex: 1,
     padding: 10,
-    marginBottom: 240,
   },
   imageContainer: {
     width: "100%",
-    height: 150,
+    height: 120,
   },
   welcomeText: {
-    fontSize: 16,
+    fontSize: 15,
     paddingHorizontal: 16,
     textShadowColor: "rgba(0, 0, 0, 0.3)",
     textShadowOffset: { width: 1, height: 1 },
@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
   sortContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginBottom: 20,
+    marginBottom: 5,
     borderColor: "#008080",
     borderWidth: 1,
     borderRadius: 100,
@@ -235,7 +235,7 @@ const styles = StyleSheet.create({
     color: "#008080",
   },
   card: {
-    marginBottom: 10,
+    marginBottom: 5,
     borderRadius: 8,
     backgroundColor: "#DAECEC",
   },

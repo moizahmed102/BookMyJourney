@@ -11,6 +11,7 @@ import {
 import { firebase } from "../config";
 import { Picker } from "@react-native-picker/picker";
 import MapView, { Marker } from "react-native-maps";
+import * as Location from "expo-location";
 
 const HotelLocationScreen = () => {
   const [name, setName] = useState("");
@@ -20,7 +21,12 @@ const HotelLocationScreen = () => {
   const [description, setDescription] = useState("");
   const [address, setAddress] = useState("");
   const [pricePerNight, setPricePerNight] = useState("");
-  const [location, setLocation] = useState(null);
+  const [location, setLocation] = useState({
+    latitude: 0, // Initial latitude
+    longitude: 0, // Initial longitude
+    latitudeDelta: 0.0922,
+    longitudeDelta: 0.0421,
+  });
 
   const handleCreateHotelLocation = async () => {
     if (
@@ -46,16 +52,12 @@ const HotelLocationScreen = () => {
     try {
       const db = firebase.firestore();
 
-      // Get the current count of documents in the "Hotel-Location" collection
       const collectionRef = db.collection("Hotel-Location");
       const querySnapshot = await collectionRef.get();
       const count = querySnapshot.size;
 
-      // Create a new document with the sequential ID
-      const sequentialId = (count + 1).toString().padStart(2, "0"); // Add leading zero if necessary
+      const sequentialId = (count + 1).toString().padStart(2, "0");
       await collectionRef.doc(sequentialId).set({
-        // Other hotel details...
-
         location,
         availableRooms: parseInt(numberOfRooms),
         bookedRooms: 0,
@@ -69,7 +71,6 @@ const HotelLocationScreen = () => {
         pricePerNight: parseInt(pricePerNight),
       });
 
-      // Clear input fields after submission
       setName("");
       setRating("");
       setCity("");
@@ -90,9 +91,46 @@ const HotelLocationScreen = () => {
     setLocation(coordinate);
   };
 
+  const getCurrentLocation = async () => {
+    try {
+      const { status } = await Location.requestForegroundPermissionsAsync();
+
+      if (status !== "granted") {
+        Alert.alert("Permission to access location was denied");
+        return;
+      }
+
+      const position = await Location.getCurrentPositionAsync({});
+      const { latitude, longitude } = position.coords;
+      setLocation({
+        latitude,
+        longitude,
+        latitudeDelta: 0.0922,
+        longitudeDelta: 0.0421,
+      });
+    } catch (error) {
+      console.error("Error getting current location:", error);
+      Alert.alert("Error getting current location.");
+    }
+  };
+
+  useEffect(() => {
+    getCurrentLocation();
+  }, []);
+
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <MapView style={styles.map} onPress={handleMapPress}>
+      <MapView
+        style={styles.map}
+        region={
+          location && {
+            ...location,
+            latitudeDelta: 0.0922,
+            longitudeDelta: 0.0421,
+          }
+        }
+        onPress={handleMapPress}
+      >
         {location && <Marker coordinate={location} />}
       </MapView>
       <View style={styles.formContainer}>

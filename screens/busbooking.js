@@ -134,16 +134,38 @@ const BusBookingScreen = ({ route }) => {
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.modalContainer}>
-        <Text style={styles.modalTitle}>Bus Details</Text>
-        <Text>
-          Route: {selectedBus.from} To {selectedBus.to}
-        </Text>
-        <Text>Departure Time: {selectedBus.departureTime}</Text>
-        <Text>Arrival Time: {selectedBus.arrivalTime}</Text>
-        <Text>Bus Service: {selectedBus.busService}</Text>
-        <Text>Price: Rs.{selectedBus.price}</Text>
-        <Text>Seats Available: {selectedBus.seatsAvailable}</Text>
-        <Text>Date: {selectedDate.toDateString()}</Text>
+        <View style={styles.modalTitleContainer}>
+          <Text style={styles.modalTitle}>Bus Details</Text>
+        </View>
+        <View style={styles.detailsContainer}>
+          <Text style={styles.detailText}>
+            <Text style={styles.boldText}>Route:</Text> {selectedBus.from} To{" "}
+            {selectedBus.to}
+          </Text>
+          <Text style={styles.detailText}>
+            <Text style={styles.boldText}>Departure Time:</Text>{" "}
+            {selectedBus.departureTime}
+          </Text>
+          <Text style={styles.detailText}>
+            <Text style={styles.boldText}>Arrival Time:</Text>{" "}
+            {selectedBus.arrivalTime}
+          </Text>
+          <Text style={styles.detailText}>
+            <Text style={styles.boldText}>Bus Service:</Text>{" "}
+            {selectedBus.busService}
+          </Text>
+          <Text style={styles.detailText}>
+            <Text style={styles.boldText}>Price:</Text> Rs.{selectedBus.price}
+          </Text>
+          {/* <Text style={styles.detailText}>
+            <Text style={styles.boldText}>Seats Available:</Text>{" "}
+            {selectedBus.seatsAvailable}
+          </Text> */}
+          <Text style={styles.detailText}>
+            <Text style={styles.boldText}>Date:</Text>{" "}
+            {selectedDate.toDateString()}
+          </Text>
+        </View>
 
         <Divider style={styles.divider} />
 
@@ -188,10 +210,18 @@ const BusBookingScreen = ({ route }) => {
         onRequestClose={() => setConfirmModalVisible(false)}
       >
         <View style={styles.confirmModalContainer}>
-          <Text style={styles.confirmModalTitle}>Confirm Selected Seats</Text>
-          <Text>Total Price: Rs.{totalPrice} due at departure.</Text>
-          <Text>Selected Seats: {selectedSeats.join(", ")}</Text>
-          <Text>Date: {selectedDate.toDateString()}</Text>
+          <Text style={styles.confirmModalTitle}>
+            Confirm Seats and Payment
+          </Text>
+          <Text style={styles.confirmModalText}>
+            Total Price: Rs.{totalPrice} due at departure.
+          </Text>
+          <Text style={styles.confirmModalText}>
+            Selected Seats: {selectedSeats.join(", ")}
+          </Text>
+          <Text style={styles.confirmModalText}>
+            Date: {selectedDate.toDateString()}
+          </Text>
           <Button
             mode="contained"
             textColor="#F0F0F5"
@@ -199,7 +229,7 @@ const BusBookingScreen = ({ route }) => {
             onPress={handleConfirmSeats}
             disabled={selectedSeats.length === 0}
           >
-            Confirm
+            Book Now, Pay at departure
           </Button>
           <Button
             mode="outlined"
@@ -218,22 +248,30 @@ const BusBookingScreen = ({ route }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 20,
-    borderColor: "#008080",
+    backgroundColor: "#F0F0F5",
   },
   modalContainer: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#fff",
     padding: 20,
+  },
+  modalTitleContainer: {
+    marginBottom: 5,
+    alignItems: "center",
   },
   modalTitle: {
     fontSize: 24,
     fontWeight: "bold",
-    marginBottom: 20,
+    color: "#1F1F29",
+  },
+  detailsContainer: {
+    marginTop: 20,
+  },
+  detailText: {
+    marginBottom: 12,
+    fontSize: 18,
+    color: "#1F1F29",
+  },
+  boldText: {
+    fontWeight: "bold",
   },
   seatSelectionTitle: {
     fontSize: 18,
@@ -282,14 +320,22 @@ const styles = StyleSheet.create({
   confirmModalContainer: {
     flex: 1,
     justifyContent: "center",
-    alignItems: "center",
+    alignItems: "stretch",
     backgroundColor: "#fff",
     padding: 20,
   },
   confirmModalTitle: {
     fontSize: 24,
+    alignSelf: "center",
     fontWeight: "bold",
     marginBottom: 20,
+    color: "#1F1F29",
+  },
+  confirmModalText: {
+    fontSize: 16,
+    fontWeight: "bold",
+    marginBottom: 12,
+    color: "#1F1F29",
   },
   confirmButton: {
     marginTop: 20,

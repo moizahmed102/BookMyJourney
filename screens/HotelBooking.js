@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
     padding: 16,
-    backgroundColor: "F0F0F5",
+    backgroundColor: "#F0F0F5",
   },
   card: {
     elevation: 4,

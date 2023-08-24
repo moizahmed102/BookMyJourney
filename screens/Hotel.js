@@ -172,8 +172,9 @@ const HotelMap = () => {
               resizeMode="cover"
             />
             <Text style={styles.welcomeText}>
-              Embark on your next unforgettable adventure in the vibrant cities
-              of Pakistan, Book now with Book My Journey!
+              Indulge in Comfort and Luxury with BookMyJourney: Reserve Your
+              Ideal Hotel and Experience Unforgettable Hospitality in Pakistan's
+              Remarkable Cities.
             </Text>
 
             <View style={styles.formContainer}>
