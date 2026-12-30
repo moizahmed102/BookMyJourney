@@ -129,17 +129,19 @@ const HotelMap = () => {
     <Card style={[styles.hotelItem, { backgroundColor: "#DAECEC" }]}>
       <Card.Content>
         <Title style={styles.hotelName}>{item.name}</Title>
-        <Text style={[styles.hotelDetailText, styles.hotelDetailHeading]}>
-          Price per Night: <Text>{item.pricePerNight}</Text>
+        <Text style={[styles.hotelDetailHeading]}>
+          Price Per Night:{" "}
+          <Text style={styles.hotelDetailText}>Rs.{item.pricePerNight}</Text>
         </Text>
-        <Text style={[styles.hotelDetailText, styles.hotelDetailHeading]}>
-          Address: <Text>{item.address}</Text>
-        </Text>
-        <Text style={styles.hotelDetailHeading}>
-          Description: <Text>{item.description}</Text>
+        <Text style={[styles.hotelDetailHeading]}>
+          Address: <Text style={styles.hotelDetailText}>{item.address}</Text>
         </Text>
         <Text style={styles.hotelDetailHeading}>
-          Rating: <Text>{item.rating}</Text>
+          Description:
+          <Text style={styles.hotelDetailText}>{item.description}</Text>
+        </Text>
+        <Text style={styles.hotelDetailHeading}>
+          Rating: <Text style={styles.hotelDetailText}>{item.rating}</Text>
         </Text>
         {/* <Text style={styles.hotelDetailText}>
           Available Rooms: {item.availableRooms}
@@ -170,8 +172,9 @@ const HotelMap = () => {
               resizeMode="cover"
             />
             <Text style={styles.welcomeText}>
-              Embark on your next unforgettable adventure in the vibrant cities
-              of Pakistan, Book now with Book My Journey!
+              Indulge in Comfort and Luxury with BookMyJourney: Reserve Your
+              Ideal Hotel and Experience Unforgettable Hospitality in Pakistan's
+              Remarkable Cities.
             </Text>
 
             <View style={styles.formContainer}>
@@ -414,7 +417,7 @@ const styles = StyleSheet.create({
   },
   hotelDetailText: {
     color: "#1F1F29",
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: "normal",
     marginBottom: 2,
     marginVertical: 4,
@@ -425,7 +428,9 @@ const styles = StyleSheet.create({
     //textShadowRadius: 2,
   },
   hotelDetailHeading: {
+    color: "#1F1F29",
     fontWeight: "bold",
+    fontSize: 15,
   },
   bookButton: {
     backgroundColor: "#008080",

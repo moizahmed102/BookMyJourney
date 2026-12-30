@@ -1,36 +1,47 @@
-import React, { useState } from 'react';
-import { View, TextInput, TouchableOpacity, Text, StyleSheet, Alert } from 'react-native';
-import { firebase } from '../config';
-import { Picker } from '@react-native-picker/picker';
+import React, { useState } from "react";
+import {
+  View,
+  TextInput,
+  TouchableOpacity,
+  Text,
+  StyleSheet,
+  Alert,
+} from "react-native";
+import { firebase } from "../config";
+import { Picker } from "@react-native-picker/picker";
 
 const BusDataEntryScreen = () => {
-  const [from, setFrom] = useState('');
-  const [to, setTo] = useState('');
-  const [seatsAvailable, setSeatsAvailable] = useState('1');
-  const [busService, setBusService] = useState('');
-  const [departureTime, setDepartureTime] = useState('');
-  const [arrivalTime, setArrivalTime] = useState('');
-  const [price, setPrice] = useState('');
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const [seatsAvailable, setSeatsAvailable] = useState("1");
+  const [busService, setBusService] = useState("");
+  const [departureTime, setDepartureTime] = useState("");
+  const [arrivalTime, setArrivalTime] = useState("");
+  const [price, setPrice] = useState("");
 
-  const [busServiceOptions] = useState(['Daewoo Express', 'Skyways', 'Elite Travel']);
+  const [busServiceOptions] = useState([
+    "Daewoo Express",
+    "Skyways",
+    "Elite Travel",
+  ]);
 
   const handleSaveBusData = async () => {
     if (
-      from === '' ||
-      to === '' ||
-      seatsAvailable === '' ||
-      busService === '' ||
-      departureTime === '' ||
-      arrivalTime === '' ||
-      price === ''
+      from === "" ||
+      to === "" ||
+      seatsAvailable === "" ||
+      busService === "" ||
+      departureTime === "" ||
+      arrivalTime === "" ||
+      price === ""
     ) {
-      Alert.alert('Fill all the fields.');
+      Alert.alert("Fill all the fields.");
       return;
     }
 
     try {
       const db = firebase.firestore();
-      const collectionRef = db.collection('busservices');
+      const collectionRef = db.collection("busservices");
       await collectionRef.add({
         from,
         to,
@@ -42,18 +53,18 @@ const BusDataEntryScreen = () => {
       });
 
       // Clear input fields after submission
-      setFrom('');
-      setTo('');
-      setSeatsAvailable('1');
-      setBusService('');
-      setDepartureTime('');
-      setArrivalTime('');
-      setPrice('');
+      setFrom("");
+      setTo("");
+      setSeatsAvailable("1");
+      setBusService("");
+      setDepartureTime("");
+      setArrivalTime("");
+      setPrice("");
 
-      Alert.alert('Bus service information is successfully saved.');
+      Alert.alert("Bus service information is successfully saved.");
     } catch (error) {
-      console.error('Error creating bus service:', error);
-      Alert.alert('An error occurred while creating the bus service.');
+      console.error("Error creating bus service:", error);
+      Alert.alert("An error occurred while creating the bus service.");
     }
   };
 
@@ -74,13 +85,17 @@ const BusDataEntryScreen = () => {
         style={styles.picker}
         selectedValue={to}
         onValueChange={(value) => setTo(value)}
-        enabled={from !== ''}
+        enabled={from !== ""}
       >
         <Picker.Item label="Select Arrival City" value="" />
-        {from !== 'Lahore' && <Picker.Item label="Lahore" value="Lahore" />}
-        {from !== 'Islamabad' && <Picker.Item label="Islamabad" value="Islamabad" />}
-        {from !== 'Rawalpindi' && <Picker.Item label="Rawalpindi" value="Rawalpindi" />}
-        {from !== 'Murree' && <Picker.Item label="Murree" value="Murree" />}
+        {from !== "Lahore" && <Picker.Item label="Lahore" value="Lahore" />}
+        {from !== "Islamabad" && (
+          <Picker.Item label="Islamabad" value="Islamabad" />
+        )}
+        {from !== "Rawalpindi" && (
+          <Picker.Item label="Rawalpindi" value="Rawalpindi" />
+        )}
+        {from !== "Murree" && <Picker.Item label="Murree" value="Murree" />}
       </Picker>
 
       <Picker
@@ -88,8 +103,12 @@ const BusDataEntryScreen = () => {
         selectedValue={seatsAvailable}
         onValueChange={(value) => setSeatsAvailable(value)}
       >
-        {[...Array(10)].map((_, index) => (
-          <Picker.Item key={index} label={(index + 1).toString()} value={(index + 1).toString()} />
+        {[...Array(25)].map((_, index) => (
+          <Picker.Item
+            key={index}
+            label={(index + 1).toString()}
+            value={(index + 1).toString()}
+          />
         ))}
       </Picker>
 
@@ -137,40 +156,40 @@ const BusDataEntryScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     padding: 16,
-    backgroundColor: '#FFF',
+    backgroundColor: "#FFF",
   },
   input: {
-    width: '100%',
+    width: "100%",
     height: 48,
-    backgroundColor: '#F2F2F2',
+    backgroundColor: "#F2F2F2",
     borderRadius: 8,
     paddingHorizontal: 16,
     marginBottom: 16,
     fontSize: 16,
-    color: '#000',
+    color: "#000",
   },
   picker: {
-    width: '100%',
+    width: "100%",
     height: 48,
-    backgroundColor: '#F2F2F2',
+    backgroundColor: "#F2F2F2",
     borderRadius: 8,
     marginBottom: 16,
   },
   button: {
-    width: '100%',
+    width: "100%",
     height: 48,
-    backgroundColor: '#6200EE',
+    backgroundColor: "#6200EE",
     borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   buttonText: {
-    color: '#FFF',
+    color: "#FFF",
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
 });
 

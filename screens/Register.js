@@ -121,7 +121,7 @@ export default function RegistrationScreen({ navigation }) {
         )}
         <TextInput
           style={styles.input}
-          placeholder="Phone Number"
+          placeholder="Phone# 03012345678"
           placeholderTextColor="#aaaaaa"
           onChangeText={(numeric) => setPhone(numeric)}
           value={phone}

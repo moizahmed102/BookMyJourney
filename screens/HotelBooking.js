@@ -79,12 +79,14 @@ const HotelBookingScreen = () => {
     );
   };
 
+  const generateOrderID = () => {
+    const min = 1000000;
+    const max = 9999999;
+    return String(Math.floor(Math.random() * (max - min + 1)) + min);
+  };
+
   const numberOfNights = calculateNumberOfNights();
   const totalPayment = pricePerNight * numberOfNights * roomCount;
-
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
 
   const handleBookingRequest = async () => {
     try {
@@ -95,7 +97,7 @@ const HotelBookingScreen = () => {
         console.error("User is not logged in.");
         return;
       }
-
+      const orderID = generateOrderID();
       const uid = currentUser.uid;
       const bookingData = {
         hotelName,
@@ -108,9 +110,7 @@ const HotelBookingScreen = () => {
         address,
         numberOfNights,
         totalPayment,
-        name,
-        email,
-        phone,
+        orderID,
         uid, // Add UID of the logged-in user
       };
       const confirmed = await showPaymentConfirmationAlert(); // Show the payment confirmation alert
@@ -119,7 +119,7 @@ const HotelBookingScreen = () => {
         // User selected "Pay Now"
         await firebase
           .firestore()
-          .collection("Hotel-Bookings")
+          .collection("Booking-Hotels")
           .add(bookingData);
         alert("Hotel booking request has been sent successfully.");
       } else {
@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
     padding: 16,
-    backgroundColor: "F0F0F5",
+    backgroundColor: "#F0F0F5",
   },
   card: {
     elevation: 4,

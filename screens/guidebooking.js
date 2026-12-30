@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, StyleSheet } from "react-native";
+import { View, StyleSheet, Alert } from "react-native";
 import { Text, Title, Subheading, Divider, Button } from "react-native-paper";
 import { firebase } from "../config";
 import { useNavigation } from "@react-navigation/native";
@@ -34,6 +34,12 @@ const GuideBooking = ({ route }) => {
     setKey((prevKey) => prevKey + 1); // Increment the key to force re-render
   };
 
+  const generateOrderID = () => {
+    const min = 1000000;
+    const max = 9999999;
+    return String(Math.floor(Math.random() * (max - min + 1)) + min);
+  };
+
   const hideDatePicker = () => {
     setIsDatePickerVisible(false);
   };
@@ -60,6 +66,7 @@ const GuideBooking = ({ route }) => {
           alert("Please select a date to book the guide.");
           return;
         }
+        const orderID = generateOrderID();
 
         const bookingData = {
           guideId,
@@ -71,12 +78,34 @@ const GuideBooking = ({ route }) => {
           vehicleType,
           userEmail,
           selectedDate: selectedDate.toISOString(),
+          orderID,
         };
 
-        await firebase.firestore().collection("GuideBooked").add(bookingData);
-
-        alert("Booking successful!");
-        navigation.goBack();
+        // Show the alert with two options
+        Alert.alert(
+          "Confirmation",
+          "Pay the Total Price at the time of departure otherwise the booking will be considered cancelled.",
+          [
+            {
+              text: "Cancel",
+              style: "cancel",
+            },
+            {
+              text: "Confirm",
+              onPress: async () => {
+                // User confirms, proceed with booking logic
+                await firebase
+                  .firestore()
+                  .collection("Booking-Guide")
+                  .add(bookingData);
+                alert(
+                  "Booking successful! Pay the Total Price at the time of departure otherwise the booking will be considered cancelled."
+                );
+                navigation.goBack();
+              },
+            },
+          ]
+        );
       } else {
         alert("Please log in to book a guide.");
       }

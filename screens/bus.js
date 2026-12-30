@@ -7,12 +7,7 @@ import {
   FlatList,
   Image,
 } from "react-native";
-import {
-  Modal,
-  Portal,
-  Provider,
-  Button as PaperButton,
-} from "react-native-paper";
+import { Modal, Portal, Button as PaperButton } from "react-native-paper";
 import { firebase } from "../config";
 import { Picker } from "@react-native-picker/picker";
 import DateTimePickerModal from "react-native-modal-datetime-picker";
@@ -124,8 +119,8 @@ const BusSearch = () => {
           style={styles.imageBackground}
         />
         <Text style={styles.welcomeText}>
-          With BookMyJourney you can book bus seats, To explore Adventures
-          cities of Pakistan.
+          Unlock Unforgettable Explorations with BookMyJourney: Reserve Your Bus
+          Seats and Dive into the Adventures of Pakistan's Vibrant Cities.
         </Text>
       </View>
       <View style={styles.contentContainer}>

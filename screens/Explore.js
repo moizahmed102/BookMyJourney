@@ -107,7 +107,7 @@ const ExploreScreen = () => {
     },
     {
       image: require("../assets/places/meuseum.jpg"),
-      name: "Meuseum",
+      name: "Museum",
       id: "04",
       link: "../assets/places/meuseum.jpg",
     },

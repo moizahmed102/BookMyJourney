@@ -21,8 +21,8 @@ const HelpAndSupportScreen = () => {
           is here to help.
         </Text>
         <Text style={styles.sectionText}>Email: support@bookmyjourney.com</Text>
-        <Text style={styles.sectionText}>Phone: +92 334 4693610</Text>
-        <Text style={styles.sectionText}>Phone: +92 335 3044966</Text>
+        <Text style={styles.sectionText}>Phone: +92 111 3334441</Text>
+        <Text style={styles.sectionText}>Phone: +92 111 2223334</Text>
       </View>
 
       <View style={styles.section}>

@@ -1,5 +1,12 @@
-import React, { useRef } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Animated, ScrollView } from 'react-native';
+import React, { useRef } from "react";
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  Animated,
+  ScrollView,
+} from "react-native";
 
 const NavigationMenuScreen = ({ navigation }) => {
   const buttonAnimations = useRef([
@@ -43,8 +50,8 @@ const NavigationMenuScreen = ({ navigation }) => {
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.buttonContainer}>
         <TouchableOpacity
-          style={[styles.button, { backgroundColor: '#f86828' }]}
-          onPress={() => handleButtonPress('BusDataEntryScreen', 0)}
+          style={[styles.button, { backgroundColor: "#f86828" }]}
+          onPress={() => handleButtonPress("BusDataEntryScreen", 0)}
         >
           <Animated.View
             style={[
@@ -60,8 +67,8 @@ const NavigationMenuScreen = ({ navigation }) => {
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.button, { backgroundColor: '#92c400' }]}
-          onPress={() => handleButtonPress('HotelLocationScreen', 1)}
+          style={[styles.button, { backgroundColor: "#92c400" }]}
+          onPress={() => handleButtonPress("HotelLocationScreen", 1)}
         >
           <Animated.View
             style={[
@@ -79,8 +86,8 @@ const NavigationMenuScreen = ({ navigation }) => {
 
       <View style={styles.buttonContainer}>
         <TouchableOpacity
-          style={[styles.button, { backgroundColor: '#00b5f1' }]}
-          onPress={() => handleButtonPress('PlacesLocationScreen', 2)}
+          style={[styles.button, { backgroundColor: "#00b5f1" }]}
+          onPress={() => handleButtonPress("PlacesLocationScreen", 2)}
         >
           <Animated.View
             style={[
@@ -96,8 +103,8 @@ const NavigationMenuScreen = ({ navigation }) => {
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.button, { backgroundColor: '#ffc400' }]}
-          onPress={() => handleButtonPress('CreateGuideScreen', 3)}
+          style={[styles.button, { backgroundColor: "#ffc400" }]}
+          onPress={() => handleButtonPress("CreateGuideScreen", 3)}
         >
           <Animated.View
             style={[
@@ -108,15 +115,15 @@ const NavigationMenuScreen = ({ navigation }) => {
               },
             ]}
           >
-            <Text style={styles.buttonText}>Screen 4</Text>
+            <Text style={styles.buttonText}>Add intracity guides</Text>
           </Animated.View>
         </TouchableOpacity>
       </View>
 
       <View style={styles.buttonContainer}>
         <TouchableOpacity
-          style={[styles.button, { backgroundColor: '#8d4de8' }]}
-          onPress={() => handleButtonPress('GuideCredentialsScreen', 4)}
+          style={[styles.button, { backgroundColor: "#8d4de8" }]}
+          onPress={() => handleButtonPress("createtourguides", 4)}
         >
           <Animated.View
             style={[
@@ -127,7 +134,7 @@ const NavigationMenuScreen = ({ navigation }) => {
               },
             ]}
           >
-            <Text style={styles.buttonText}>New Button</Text>
+            <Text style={styles.buttonText}>Add tour guides</Text>
           </Animated.View>
         </TouchableOpacity>
       </View>
@@ -138,34 +145,34 @@ const NavigationMenuScreen = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: 'white',
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "white",
   },
   buttonContainer: {
-    flexDirection: 'row',
+    flexDirection: "row",
     marginBottom: 10,
     top: -150,
   },
   button: {
     width: 120,
     height: 120,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     borderRadius: 10,
     marginHorizontal: 10,
   },
   buttonInner: {
-    width: '80%',
-    height: '80%',
-    justifyContent: 'center',
-    alignItems: 'center',
+    width: "80%",
+    height: "80%",
+    justifyContent: "center",
+    alignItems: "center",
     borderRadius: 10,
   },
   buttonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
 });
 

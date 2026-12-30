@@ -33,17 +33,17 @@ const MyBookingsScreen = () => {
       if (bookingType === "hotel") {
         bookingsRef = firebase
           .firestore()
-          .collection("Hotel-Bookings")
+          .collection("Booking-Hotels")
           .where("uid", "==", currentUserUid);
       } else if (bookingType === "bus") {
         bookingsRef = firebase
           .firestore()
-          .collection("userBookings")
+          .collection("Booking-Bus")
           .where("userEmail", "==", firebase.auth().currentUser.email);
       } else if (bookingType === "guide") {
         bookingsRef = firebase
           .firestore()
-          .collection("GuideBooked")
+          .collection("Booking-Guide")
           .where("userEmail", "==", firebase.auth().currentUser.email);
       } else {
         return; // Invalid booking type, do nothing
@@ -63,6 +63,15 @@ const MyBookingsScreen = () => {
       );
     }
   };
+  const formatDate = (dateString) => {
+    const dateObject = new Date(dateString);
+    const formattedDate = dateObject.toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
+    return formattedDate;
+  };
 
   const renderBookingItem = ({ item }) => {
     const isHotelBooking = selectedBookingType === "hotel";
@@ -73,12 +82,13 @@ const MyBookingsScreen = () => {
       <Card style={[styles.bookingCard, { backgroundColor: "#DAECEC" }]}>
         {isHotelBooking && (
           <View>
+            <Text style={styles.bookingText}>Order ID: {item.orderID}</Text>
             <Text style={styles.bookingText}>Hotel Name: {item.hotelName}</Text>
             <Text style={styles.bookingText}>
-              Check-In Date: {item.checkInDate}
+              Check-In Date: {formatDate(item.checkInDate)}
             </Text>
             <Text style={styles.bookingText}>
-              Check-Out Date: {item.checkOutDate}
+              Check-Out Date: {formatDate(item.checkOutDate)}
             </Text>
             <Text style={styles.bookingText}>Room Count: {item.roomCount}</Text>
             <Text style={styles.bookingText}>
@@ -88,6 +98,7 @@ const MyBookingsScreen = () => {
         )}
         {isBusBooking && (
           <View>
+            <Text style={styles.bookingText}>Order ID: {item.orderID}</Text>
             <Text style={styles.bookingText}>
               Departure Time: {item.departureTime}
             </Text>
@@ -99,7 +110,9 @@ const MyBookingsScreen = () => {
             </Text> */}
             <Text style={styles.bookingText}>Price: {item.totalPrice}</Text>
             <Text style={styles.bookingText}>Route: {item.route}</Text>
-            <Text style={styles.bookingText}>Date: {item.date}</Text>
+            <Text style={styles.bookingText}>
+              Date: {formatDate(item.date)}
+            </Text>
             {item.selectedSeats && (
               <Text style={styles.bookingText}>
                 Selected Seats: {item.selectedSeats.join(", ")}
@@ -109,12 +122,13 @@ const MyBookingsScreen = () => {
         )}
         {isGuideBooking && (
           <View>
+            <Text style={styles.bookingText}>Order ID: {item.orderID}</Text>
             <Text style={styles.bookingText}>Days: {item.days}</Text>
             <Text style={styles.bookingText}>Guide ID: {item.guideId}</Text>
             <Text style={styles.bookingText}>Price: {item.price}</Text>
             <Text style={styles.bookingText}>Route: {item.route}</Text>
             <Text style={styles.bookingText}>
-              Selected Date: {item.selectedDate}
+              {formatDate(item.selectedDate)}
             </Text>
           </View>
         )}

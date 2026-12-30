@@ -29,11 +29,11 @@ const MyBookingsScreen = () => {
 
       let bookingsRef;
       if (bookingType === "hotel") {
-        bookingsRef = firebase.firestore().collection("Hotel-Bookings");
+        bookingsRef = firebase.firestore().collection("Booking-Hotels");
       } else if (bookingType === "bus") {
-        bookingsRef = firebase.firestore().collection("userBookings");
+        bookingsRef = firebase.firestore().collection("Booking-Bus");
       } else if (bookingType === "guide") {
-        bookingsRef = firebase.firestore().collection("GuideBooked");
+        bookingsRef = firebase.firestore().collection("Booking-Guide");
       } else {
         return; // Invalid booking type, do nothing
       }
@@ -41,24 +41,55 @@ const MyBookingsScreen = () => {
       return bookingsRef.onSnapshot((snapshot) => {
         const bookingsData = snapshot.docs.map(async (doc) => {
           const booking = doc.data();
-          const { uid } = booking;
           try {
-            // Fetch additional user information from the users collection
-            const userDoc = await firebase
-              .firestore()
-              .collection("users")
-              .doc(uid)
-              .get();
-            if (userDoc.exists) {
-              const user = userDoc.data();
-              booking.userEmail = user.email;
-              booking.phone = user.phone;
+            if (bookingType === "hotel") {
+              // For hotel bookings, directly fetch user information using 'uid'
+              const { uid } = booking;
+              const userDoc = await firebase
+                .firestore()
+                .collection("users")
+                .doc(uid)
+                .get();
+              if (userDoc.exists) {
+                const user = userDoc.data();
+                booking.userEmail = user.email;
+                booking.phone = user.phone;
+              }
+            } else if (bookingType === "bus") {
+              // For bus bookings, use 'userId' to fetch user information
+              const { userId } = booking;
+              const userDoc = await firebase
+                .firestore()
+                .collection("users")
+                .doc(userId)
+                .get();
+              if (userDoc.exists) {
+                const user = userDoc.data();
+                booking.userEmail = user.email;
+                booking.phone = user.phone;
+              }
+            } else if (bookingType === "guide") {
+              // For guide bookings, use 'userEmail' to fetch user information
+              const { userEmail } = booking;
+              const userQuerySnapshot = await firebase
+                .firestore()
+                .collection("users")
+                .where("email", "==", userEmail)
+                .get();
+              if (!userQuerySnapshot.empty) {
+                const user = userQuerySnapshot.docs[0].data();
+                booking.userEmail = user.email;
+                booking.phone = user.phone;
+              }
             }
           } catch (error) {
             console.error("Error fetching user data:", error);
+            booking.userEmail = ""; // Set default value in case of an error
+            booking.phone = ""; // Set default value in case of an error
           }
           return booking;
         });
+
         Promise.all(bookingsData).then((completedBookingsData) => {
           setBookings(completedBookingsData);
           setIsLoading(false); // Stop loading
@@ -88,6 +119,7 @@ const MyBookingsScreen = () => {
 
           {isHotelBooking && (
             <View>
+              <Text style={styles.bookingText}>Order ID: {item.orderID}</Text>
               <Text style={styles.bookingText}>
                 Hotel Name: {item.hotelName}
               </Text>
@@ -108,6 +140,7 @@ const MyBookingsScreen = () => {
 
           {isBusBooking && (
             <View>
+              <Text style={styles.bookingText}>Order ID: {item.orderID}</Text>
               <Text style={styles.bookingText}>
                 Departure Time: {item.departureTime}
               </Text>
@@ -130,6 +163,7 @@ const MyBookingsScreen = () => {
 
           {isGuideBooking && (
             <View>
+              <Text style={styles.bookingText}>Order ID: {item.orderID}</Text>
               <Text style={styles.bookingText}>Days: {item.days}</Text>
               <Text style={styles.bookingText}>Guide ID: {item.guideId}</Text>
               <Text style={styles.bookingText}>Price: {item.price}</Text>
