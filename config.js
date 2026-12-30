@@ -10,6 +10,12 @@ const firebaseConfig = {
   storageBucket: "put it in here",
   messagingSenderId: "put it in here",
   appId: "put it in here",
+  apiKey: "Put your apikey",
+  authDomain: "", // put all your related confiq from firebase here
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: "",
 };
 
 if (!firebase.apps.length) {
